@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="DataJackUIGui.Views.HomeView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:res="clr-namespace:DataJackUIGui.Resources" xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml" xmlns:views="clr-namespace:DataJackUIGui.Views" xmlns:vm="clr-namespace:DataJackUIGui.ViewModels" TextElement.Foreground="{DynamicResource TextFillColorPrimaryBrush}">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="CardTileButton" TargetType="{x:Type Button}">
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="B" Padding="16,14" Background="#0DFFFFFF" BorderBrush="#14FFFFFF" BorderThickness="1" CornerRadius="10">
+                <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="B" Property="Border.Background" Value="#18FFFFFF" />
+                  <Setter TargetName="B" Property="Border.BorderBrush" Value="#33FFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="StatusRowButton" TargetType="{x:Type Button}">
+        <Setter Property="FrameworkElement.Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="B" Padding="6,5" Background="#00FFFFFF" CornerRadius="6">
+                <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="B" Property="Border.Background" Value="#14FFFFFF" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid>
+    <ScrollViewer Name="Root" VerticalScrollBarVisibility="Auto">
+      <StackPanel MaxWidth="760" Margin="8,16,16,24">
+        <TextBlock FontSize="22" FontWeight="Bold" Text="{x:Static res:Strings.Home_Welcome}" />
+        <UniformGrid Margin="0,18,0,0" Columns="2" Rows="1">
+          <Button Margin="0,0,6,0" Style="{StaticResource CardTileButton}" Command="{Binding OpenManageCommand}">
+            <StackPanel>
+              <TextBlock FontSize="28" FontWeight="Bold" Foreground="#a78bfa" Text="{Binding GameCount}" />
+              <TextBlock Margin="0,2,0,0" FontSize="12" Foreground="#9ca3af" Text="{x:Static res:Strings.Home_LuasOnBoard}" />
+            </StackPanel>
+          </Button>
+          <Button Margin="6,0,0,0" Style="{StaticResource CardTileButton}" Command="{Binding OpenPluginCommand}">
+            <StackPanel>
+              <TextBlock FontSize="12" Foreground="#6b7280" Text="{x:Static res:Strings.Home_PluginStatus}" />
+              <TextBlock Margin="0,4,0,0" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{Binding PluginStatusColor}" Text="{Binding PluginStatusText}" />
+              <ui:Button Margin="0,10,0,0" Padding="10,4" Appearance="Primary" Content="{x:Static res:Strings.Plugin_Btn_Install}" Command="{Binding InstallPluginCommand}" IsEnabled="{Binding NotInstallingPlugin}" Visibility="{Binding ShowPluginInstall, Converter={StaticResource BoolToVis}}" />
+            </StackPanel>
+          </Button>
+        </UniformGrid>
+        <Border Margin="0,12,0,0" Padding="10,19" Background="#0DFFFFFF" BorderBrush="#14FFFFFF" BorderThickness="1" CornerRadius="10">
+          <StackPanel>
+            <Button Style="{StaticResource StatusRowButton}" Command="{Binding OpenSettingsCommand}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="22" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Margin="0,1,0,0" VerticalAlignment="Center" FontSize="16" Symbol="Games24">
+                  <FrameworkElement.Style>
+                    <Style TargetType="{x:Type ui:SymbolIcon}">
+                      <Setter Property="ui:IconElement.Foreground" Value="#f87171" />
+                      <Style.Triggers>
+                        <DataTrigger Value="True" Binding="{Binding SteamFound}">
+                          <Setter Property="ui:IconElement.Foreground" Value="#34d399" />
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </FrameworkElement.Style>
+                </ui:SymbolIcon>
+                <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="12.5" Foreground="#d1d5db" TextTrimming="CharacterEllipsis" Text="{Binding SteamStatus}" />
+              </Grid>
+            </Button>
+            <Separator Margin="0,10" Background="#14FFFFFF" />
+            <Button Style="{StaticResource StatusRowButton}" Command="{Binding OpenSettingsCommand}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="22" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Margin="0,1,0,0" VerticalAlignment="Center" FontSize="16" Foreground="#a78bfa" Symbol="Person24" />
+                <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="12.5" Foreground="#d1d5db" Text="{Binding AccountStatus}" />
+              </Grid>
+            </Button>
+            <Separator Margin="0,10" Background="#14FFFFFF" />
+            <Button Style="{StaticResource StatusRowButton}" Command="{Binding OpenModeCommand}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="22" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ui:SymbolIcon Margin="0,1,0,0" VerticalAlignment="Center" FontSize="16" Foreground="#a78bfa" Symbol="Options24" />
+                <TextBlock Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="12.5" Foreground="#d1d5db" TextTrimming="CharacterEllipsis" Text="{Binding ModeStatus}" />
+              </Grid>
+            </Button>
+          </StackPanel>
+        </Border>
+        <StackPanel Margin="0,22,0,0" Visibility="{Binding HasRecent, Converter={StaticResource BoolToVis}}">
+          <TextBlock FontSize="15" FontWeight="SemiBold" Text="{x:Static res:Strings.Home_RecentlyAdded}" />
+          <ScrollViewer Name="RecentScroller" Margin="0,12,0,0" Focusable="False" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" PreviewMouseWheel="RecentStrip_PreviewMouseWheel">
+            <ItemsControl ItemsSource="{Binding Recent}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Button Margin="0,0,12,12" Padding="0" Cursor="Hand" ToolTip="{x:Static res:Strings.Home_ViewDetails}" Command="{Binding DataContext.OpenGameCommand, ElementName=Root}" CommandParameter="{Binding}">
+                    <Control.Template>
+                      <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Name="Card" Width="170" Background="#0DFFFFFF" BorderBrush="#14FFFFFF" BorderThickness="1" CornerRadius="10">
+                          <StackPanel>
+                            <Border Height="80" Background="#11FFFFFF" ClipToBounds="True" CornerRadius="10,10,0,0">
+                              <Image Stretch="UniformToFill" Source="{Binding Cover}" />
+                            </Border>
+                            <TextBlock Margin="10,8,10,10" FontSize="12.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Text="{Binding Name}" />
+                          </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="UIElement.IsMouseOver" Value="True">
+                            <Setter TargetName="Card" Property="Border.Background" Value="#18FFFFFF" />
+                            <Setter TargetName="Card" Property="Border.BorderBrush" Value="#33FFFFFF" />
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Control.Template>
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </StackPanel>
+        <Border Margin="0,16,0,0" Padding="16,14" Background="#0DFFFFFF" BorderBrush="#14FFFFFF" BorderThickness="1" CornerRadius="10">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <ui:SymbolIcon VerticalAlignment="Center" FontSize="16" Foreground="#a78bfa" Symbol="QuestionCircle24" />
+                <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="13.5" FontWeight="SemiBold" Text="Community &amp; Support" />
+              </StackPanel>
+              <TextBlock Margin="0,5,0,0" FontSize="12" Foreground="#9ca3af" Text="For queries related to app or help/support related to the app, please contact us on discord." TextWrapping="Wrap" />
+            </StackPanel>
+            <ui:Button Grid.Column="1" Padding="14,7" VerticalAlignment="Center" Appearance="Primary" Background="#5865F2" BorderBrush="#4752C4" Cursor="Hand" Command="{Binding OpenSupportDiscordCommand}">
+              <StackPanel Orientation="Horizontal">
+                <Viewbox Width="16" Height="16" Margin="0,0,8,0">
+                  <Path Data="M20.317,4.37 A19.791,19.791 0 0 0 15.432,2.8550000000000004A0.074,0.074 0 0 0 15.353,2.8920000000000003C15.142999999999999,3.2670000000000003 14.908999999999999,3.7570000000000006 14.745,4.142 A18.27,18.27 0 0 0 9.258,4.142A12.64,12.64 0 0 0 8.640999999999998,2.8920000000000003A0.077,0.077 0 0 0 8.561999999999998,2.8550000000000004C6.874999999999997,3.1450000000000005 5.2319999999999975,3.6550000000000002 3.676999999999998,4.37 A0.07,0.07 0 0 0 3.644999999999998,4.397C0.533,9.046 -0.32,13.58 0.099,18.057 A0.083,0.083 0 0 0 0.13,18.113999999999997A19.9,19.9 0 0 0 6.123,21.144A0.078,0.078 0 0 0 6.207,21.116C6.669,20.486 7.0809999999999995,19.820999999999998 7.433,19.122 C7.454,19.081 7.434,19.032 7.3919999999999995,19.016 A13.107,13.107 0 0 1 5.52,18.124A0.077,0.077 0 0 1 5.512,17.996C5.638,17.903 5.763999999999999,17.805999999999997 5.8839999999999995,17.709 A0.075,0.075 0 0 1 5.962,17.698999999999998C9.889,19.491999999999997 14.142,19.491999999999997 18.023,17.698999999999998 A0.075,0.075 0 0 1 18.102,17.708C18.222,17.805999999999997 18.347,17.903 18.474,17.996 A0.077,0.077 0 0 1 18.468,18.122999999999998A12.299,12.299 0 0 1 16.595,19.014999999999997A0.077,0.077 0 0 0 16.554,19.121999999999996C16.913999999999998,19.819999999999997 17.325999999999997,20.483999999999995 17.779,21.114999999999995 A0.076,0.076 0 0 0 17.863,21.142999999999994A19.839,19.839 0 0 0 23.865,18.112999999999992A0.077,0.077 0 0 0 23.897,18.058999999999994C24.397,12.881999999999994 23.058999999999997,8.384999999999994 20.348,4.398999999999994 A0.061,0.061 0 0 0 20.317,4.370999999999994M8.02,15.33 C6.837,15.33 5.863,14.245000000000001 5.863,12.911 C5.863,11.578 6.818999999999999,10.492 8.02,10.492 C9.23,10.492 10.196,11.588 10.177,12.911999999999999 C10.177,14.245 9.221,15.329999999999998 8.02,15.329999999999998 M15.995,15.33 C14.812,15.33 13.838,14.245000000000001 13.838,12.911 C13.838,11.578 14.793,10.492 15.995,10.492 C17.205,10.492 18.171,11.588 18.152,12.911999999999999 C18.152,14.245 17.206,15.329999999999998 15.995000000000001,15.329999999999998" Fill="#FFFFFFFF" Stretch="Uniform" />
+                </Viewbox>
+                <TextBlock VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Foreground="#FFFFFFFF" Text="Join" />
+              </StackPanel>
+            </ui:Button>
+          </Grid>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="src/DataJackUIGui/icon.ico" width="96" height="96" alt="DataJackUI Icon" />
+<img src="app.ico" width="96" height="96" alt="DataJackUI Icon" />
 
 # DataJackUI
 

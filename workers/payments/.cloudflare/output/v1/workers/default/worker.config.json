@@ -1,1 +1,0 @@
-{"name":"payments","compatibilityDate":"2026-12-21","observability":{"enabled":true,"traces":{"enabled":true}},"manifest":{"type":"complete","mainModule":"index.js","modules":{"index.js":{"type":"esm"},"index.js.map":{"type":"sourcemap"}}}}

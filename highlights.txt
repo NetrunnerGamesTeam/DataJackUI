@@ -1,0 +1,3 @@
+- New multi-DRM detection with 19 categories including Denuvo, Ubisoft Connect, EA App, Rockstar, VMProtect, and Arxan
+- Updated backend endpoints for payments, resellers, DRM sync, game fixes, and community key donations
+- Fixed startup cache crash in SteamAppListCache and improved reliability across API calls

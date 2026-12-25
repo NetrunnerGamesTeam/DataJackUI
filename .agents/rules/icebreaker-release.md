@@ -1,6 +1,6 @@
 # IceBreaker Release Rules
 
-- **Scope**: Only applies to `C:\Users\Flynn\Projects\IceBreaker` (`NetrunnerGames/IceBreaker`). Never touches DataJackUI or Jack-in. Sole release asset is `version.dll`.
+- **Scope**: Only applies to `C:\Users\Flynn\Projects\IceBreaker` (`NetrunnerGamesTeam/IceBreaker`). Never touches DataJackUI or Jack-in. Sole release asset is `version.dll`.
 - **Trigger**: Do NOT release on every commit. Run only on explicit user request.
 - **Execution Procedure**:
   1. Write `[+]` / `[-]` lines to `changelog.txt` and bullets to `highlights.txt` in the IceBreaker root.

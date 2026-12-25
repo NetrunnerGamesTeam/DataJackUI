@@ -1,6 +1,6 @@
 # Jack-in Release Rules
 
-- **Scope**: Only applies to `C:\Users\Flynn\Projects\Jack-in` (`NetrunnerGames/Jack-in`). Never touches DataJackUI or IceBreaker.
+- **Scope**: Only applies to `C:\Users\Flynn\Projects\Jack-in` (`NetrunnerGamesTeam/Jack-in`). Never touches DataJackUI or IceBreaker.
 - **Trigger**: Do NOT release on every commit. Run only on explicit user request.
 - **Execution Procedure**:
   1. Write `[+]` / `[-]` lines to `changelog.txt` and bullets to `highlights.txt` in the Jack-in root.

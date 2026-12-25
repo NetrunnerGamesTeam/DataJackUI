@@ -6,7 +6,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$csprojPath = Join-Path $PSScriptRoot "src/DataJackUIGui/DataJackUIGui.csproj"
+$csprojPath = Join-Path $PSScriptRoot "DataJackUI.csproj"
 
 if (-not (Test-Path $csprojPath)) {
     throw "DataJackUIGui.csproj not found at $csprojPath"

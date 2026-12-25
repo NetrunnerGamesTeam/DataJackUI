@@ -18,10 +18,10 @@ Write-Host " Automated Release Pipeline: Build -> Git -> GitHub -> Discord" -For
 Write-Host "====================================================" -ForegroundColor Cyan
 
 # 1. Build and optionally bump version
-& "$PSScriptRoot/build_release.ps1" -Bump $Bump
+& "$PSScriptRoot/build-release.ps1" -Bump $Bump
 
 # 2. Read final version from csproj and resolve changelog/highlights text files
-$csprojPath = Join-Path $PSScriptRoot "src/DataJackUIGui/DataJackUIGui.csproj"
+$csprojPath = Join-Path $PSScriptRoot "DataJackUI.csproj"
 [xml]$csprojXml = Get-Content $csprojPath
 $Version = $csprojXml.Project.PropertyGroup.Version
 

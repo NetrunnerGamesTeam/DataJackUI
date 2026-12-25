@@ -5,9 +5,9 @@
   - **Minor (`x.Y.0`)**: New features, pages, settings, provider integrations.
   - **Patch (`x.y.Z`)**: Bug fixes, minor UI polish, edge-case fixes.
 - **Component Scope**:
-  - App: `src/DataJackUIGui/DataJackUIGui.csproj`.
-  - Jack-in: `NetrunnerGames/Jack-in` (only if `plugin/` code changes).
-  - IceBreaker: `NetrunnerGames/IceBreaker` (only if C++ proxy DLL changes).
+  - App: `DataJackUI.csproj`.
+  - Jack-in: `NetrunnerGamesTeam/Jack-in` (only if `plugin/` code changes).
+  - IceBreaker: `NetrunnerGamesTeam/IceBreaker` (only if C++ proxy DLL changes).
 - **Trigger & Version Resolution**:
   - Do NOT publish on every commit.
   - Execute release ONLY on explicit request (e.g. "publish release", "release datajack", "release X.Y.Z datajack").

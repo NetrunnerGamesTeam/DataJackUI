@@ -1,0 +1,6 @@
+[+] Added standalone DRM classification service backed by D1 with 19 DRM categories (Denuvo, Ubisoft Connect, EA App, Rockstar Games Launcher, VMProtect, Arxan, SecuROM, and more)
+[+] Expanded DenuvoService with granular DrmType flags and per-game DRM label helpers
+[+] Restored DepotBox private API build lookup routing and game-fixes proxy integration
+[+] Restored community key donation endpoint and online-fix metadata resolver (with local on-demand translation)
+[+] Updated payment and reseller endpoints for improved reliability
+[-] Fixed SteamAppListCache array initialization error

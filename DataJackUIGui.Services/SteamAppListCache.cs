@@ -14,7 +14,7 @@ namespace DataJackUIGui.Services;
 
 public class SteamAppListCache
 {
-	private static readonly string[] GamelistUrls = new string[6] { "https://generator.ryuu.lol/gamelist", "https://generator.ryuu.lol/api/gamelist", "https://generator.ryuu.lol/api/games", "https://depotbox.lol/gamelist", "https://depotbox.lol/api/gamelist", "https://api.steampowered.com/ISteamApps/GetAppList/v2/" };
+	private static readonly string[] GamelistUrls = new string[7] { "https://generator.ryuu.lol/gamelist", "https://generator.ryuu.lol/api/gamelist", "https://generator.ryuu.lol/api/games", "https://depotbox.lol/api/gamelist/games", "https://depotbox.lol/gamelist", "https://depotbox.lol/api/gamelist", "https://api.steampowered.com/ISteamApps/GetAppList/v2/" };
 
 	private static readonly string CacheFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DataJackUI", "steam-applist.json");
 

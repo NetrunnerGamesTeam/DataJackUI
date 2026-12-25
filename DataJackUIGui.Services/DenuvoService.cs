@@ -7,6 +7,18 @@ using System.Threading.Tasks;
 
 namespace DataJackUIGui.Services;
 
+[Flags]
+public enum DrmType
+{
+	None = 0,
+	Steamworks = 1 << 0,
+	Denuvo = 1 << 1,
+	KernelAntiCheat = 1 << 2,
+	PublisherLauncher = 1 << 3,
+	AlwaysOnline = 1 << 4,
+	CustomThirdParty = 1 << 5
+}
+
 public class DenuvoService
 {
 	private static readonly TimeSpan MaxAge = TimeSpan.FromDays(7.0);
@@ -16,6 +28,10 @@ public class DenuvoService
 	private readonly HashSet<long> _activeIds;
 
 	private readonly HashSet<long> _removedIds;
+
+	private readonly Dictionary<long, DrmType> _drmFlags = new Dictionary<long, DrmType>();
+
+	private readonly Dictionary<long, HashSet<string>> _drmLabels = new Dictionary<long, HashSet<string>>();
 
 	private Task? _syncTask;
 
@@ -118,6 +134,48 @@ public class DenuvoService
 		return _removedIds.Contains(appId);
 	}
 
+	public DrmType GetDrmFlags(long appId)
+	{
+		DrmType flags = DrmType.None;
+		lock (_activeIds)
+		{
+			if (_drmFlags.TryGetValue(appId, out var stored))
+			{
+				flags |= stored;
+			}
+		}
+		if (IsDenuvo(appId))
+		{
+			flags |= DrmType.Denuvo;
+		}
+		else if (_removedIds.Contains(appId))
+		{
+			flags &= ~DrmType.Denuvo;
+		}
+		return flags;
+	}
+
+	public IReadOnlyCollection<string> GetDrmLabels(long appId)
+	{
+		lock (_activeIds)
+		{
+			if (_drmLabels.TryGetValue(appId, out var labels))
+			{
+				return new List<string>(labels);
+			}
+		}
+		return IsDenuvo(appId) ? new[] { "denuvo" } : Array.Empty<string>();
+	}
+
+	private static DrmType MapBucketToFlag(string bucket) => bucket switch
+	{
+		"denuvo" => DrmType.Denuvo,
+		"ubisoft_connect" or "ea_app" or "rockstar_launcher" or "bethesda_net" or "kalypso_launcher" or "paradox_plaza" or "2k_accounts" or "stardock" or "maniaplanet" or "xbox_live" or "gfwl" => DrmType.PublisherLauncher,
+		"ea_always_online" => DrmType.AlwaysOnline,
+		"vmprotect" or "arxan" or "securom" or "starforce" or "tages_solidshield" or "gamespy" => DrmType.CustomThirdParty,
+		_ => DrmType.CustomThirdParty
+	};
+
 	public Task EnsureFreshAsync()
 	{
 		return _syncTask ?? (_syncTask = RefreshIfStaleAsync());
@@ -135,7 +193,7 @@ public class DenuvoService
 			}
 			try
 			{
-				string edgeUrl = "https://auth.netrunnergames.workers.dev/api/denuvo/list";
+				string edgeUrl = "https://drm.netrunnergames.workers.dev/api/denuvo/list";
 				using HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, edgeUrl);
 				using HttpResponseMessage res = await Http.SendAsync(req);
 				if (res.IsSuccessStatusCode)
@@ -164,7 +222,34 @@ public class DenuvoService
 							}
 						}
 					}
-					if (newActive.Count > 0 || newRemoved.Count > 0)
+					Dictionary<long, DrmType> newFlags = new Dictionary<long, DrmType>();
+					Dictionary<long, HashSet<string>> newLabels = new Dictionary<long, HashSet<string>>();
+					if (root.TryGetProperty("by_drm", out var byDrmEl) && byDrmEl.ValueKind == JsonValueKind.Object)
+					{
+						foreach (JsonProperty prop in byDrmEl.EnumerateObject())
+						{
+							if (prop.Value.ValueKind != JsonValueKind.Array)
+							{
+								continue;
+							}
+							DrmType flag = MapBucketToFlag(prop.Name);
+							foreach (JsonElement item3 in prop.Value.EnumerateArray())
+							{
+								if (!item3.TryGetInt64(out var id3b))
+								{
+									continue;
+								}
+								newFlags[id3b] = (newFlags.TryGetValue(id3b, out var existing) ? (existing | flag) : flag);
+								if (!newLabels.TryGetValue(id3b, out var labelSet))
+								{
+									labelSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+									newLabels[id3b] = labelSet;
+								}
+								labelSet.Add(prop.Name);
+							}
+						}
+					}
+					if (newActive.Count > 0 || newRemoved.Count > 0 || newFlags.Count > 0)
 					{
 						lock (_activeIds)
 						{
@@ -176,6 +261,16 @@ public class DenuvoService
 							{
 								_removedIds.Add(id4);
 								_activeIds.Remove(id4);
+							}
+							_drmFlags.Clear();
+							foreach (var kv in newFlags)
+							{
+								_drmFlags[kv.Key] = kv.Value;
+							}
+							_drmLabels.Clear();
+							foreach (var kv in newLabels)
+							{
+								_drmLabels[kv.Key] = kv.Value;
 							}
 						}
 						_cache.SaveDenuvoAppIds(_activeIds, _removedIds, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());

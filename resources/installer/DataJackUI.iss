@@ -2,9 +2,9 @@
 ; Run .\publish.ps1 first to populate ..\DotnetPublishFrameworkDependent\
 
 #define MyAppName "DataJackUI"
-#define MyAppVersion "2.24.3"
+#define MyAppVersion "2.25.0"
 #define MyAppPublisher "NetrunnerGames"
-#define MyAppURL "https://github.com/NetrunnerGames/DataJackUI"
+#define MyAppURL "https://github.com/NetrunnerGamesTeam/DataJackUI"
 #define MyAppExeName "DataJackUI.exe"
 
 [Setup]
@@ -17,7 +17,7 @@ AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}/releases
 DefaultDirName={localappdata}\Programs\{#MyAppName}
 DefaultGroupName={#MyAppName}
-OutputDir=..\dist
+OutputDir=..\..\dist
 OutputBaseFilename=DataJackUI-Inno-Setup
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2/ultra64
@@ -35,7 +35,7 @@ WizardImageFile=embedded\WizardImage0.png
 WizardSmallImageFile=embedded\WizardSmallImage0.png
 
 [Files]
-Source: "..\DotnetPublishFrameworkDependent\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\..\DotnetPublishFrameworkDependent\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Registry]
 Root: HKCU; Subkey: "Software\Classes\datajackui"; ValueType: String; ValueData: "URL:DataJackUI Protocol"; Flags: uninsdeletekey

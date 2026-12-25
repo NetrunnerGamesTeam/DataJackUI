@@ -23,7 +23,7 @@ Write-Host "====================================================" -ForegroundCol
 # 2. Read final version from csproj and resolve changelog/highlights text files
 $csprojPath = Join-Path $PSScriptRoot "DataJackUI.csproj"
 [xml]$csprojXml = Get-Content $csprojPath
-$Version = $csprojXml.Project.PropertyGroup.Version
+$Version = ($csprojXml.Project.PropertyGroup.Version | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Select-Object -First 1).Trim()
 
 $ChangelogFile = Join-Path $PSScriptRoot "changelog.txt"
 $HighlightsFile = Join-Path $PSScriptRoot "highlights.txt"

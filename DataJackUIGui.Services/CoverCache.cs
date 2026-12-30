@@ -421,7 +421,7 @@ public class CoverCache
 		_ = 1;
 		try
 		{
-			string url = $"{"https://auth.netrunnergames.workers.dev"}/api/game-fallback?appid={appid}";
+			string url = $"{"https://auth.netrungames.workers.dev"}/api/game-fallback?appid={appid}";
 			using HttpResponseMessage res = await _http.GetAsync(url, ct);
 			if (!res.IsSuccessStatusCode)
 			{

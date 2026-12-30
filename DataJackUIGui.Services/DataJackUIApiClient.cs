@@ -133,7 +133,7 @@ public class DataJackUIApiClient
 		};
 		_http = new HttpClient(handler)
 		{
-			BaseAddress = new Uri("https://auth.netrunnergames.workers.dev"),
+			BaseAddress = new Uri("https://auth.netrungames.workers.dev"),
 			Timeout = TimeSpan.FromMinutes(5.0)
 		};
 	}
@@ -1028,7 +1028,7 @@ public class DataJackUIApiClient
 	{
 		string[] endpoints = new string[2]
 		{
-			"https://auth.netrunnergames.workers.dev/api/ryuu/manifestinfo/" + appid,
+			"https://auth.netrungames.workers.dev/api/ryuu/manifestinfo/" + appid,
 			"https://generator.ryuu.lol/manifestinfo/" + appid
 		};
 		string[] array = endpoints;
@@ -1059,7 +1059,7 @@ public class DataJackUIApiClient
 	{
 		string[] endpoints = new string[2]
 		{
-			"https://auth.netrunnergames.workers.dev/api/ryuu/manifestinfo/" + appid,
+			"https://auth.netrungames.workers.dev/api/ryuu/manifestinfo/" + appid,
 			"https://generator.ryuu.lol/manifestinfo/" + appid
 		};
 		string[] array = endpoints;
@@ -1088,7 +1088,7 @@ public class DataJackUIApiClient
 	{
 		string[] endpoints = new string[2]
 		{
-			$"{"https://auth.netrunnergames.workers.dev"}/api/ryuu/requestupdate?appid={Uri.EscapeDataString(appid)}&branch={Uri.EscapeDataString(branch)}",
+			$"{"https://auth.netrungames.workers.dev"}/api/ryuu/requestupdate?appid={Uri.EscapeDataString(appid)}&branch={Uri.EscapeDataString(branch)}",
 			$"{"https://generator.ryuu.lol"}/requestupdate?appid={Uri.EscapeDataString(appid)}&branch={Uri.EscapeDataString(branch)}"
 		};
 		string[] array = endpoints;
@@ -1148,7 +1148,7 @@ public class DataJackUIApiClient
 		{
 			using CancellationTokenSource timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
 			timeoutCts.CancelAfter(TimeSpan.FromSeconds(2.5));
-			HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Head, "https://proxy.netrunnergames.workers.dev/gh/https://raw.githubusercontent.com/sushi-dev55-alt/sushitools-games-repo-alt/refs/heads/main/" + appid + ".zip");
+			HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Head, "https://proxy.netrungames.workers.dev/gh/https://raw.githubusercontent.com/sushi-dev55-alt/sushitools-games-repo-alt/refs/heads/main/" + appid + ".zip");
 			req.Headers.UserAgent.ParseAdd("DataJackUI/2.0");
 			using HttpResponseMessage res = await _http.SendAsync(req, timeoutCts.Token);
 			return res.IsSuccessStatusCode;
@@ -1195,7 +1195,7 @@ public class DataJackUIApiClient
 		try
 		{
 			string todayUtc = DateTime.UtcNow.Date.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");
-			string url = "https://auth.netrunnergames.workers.dev/rest/v1/user_downloads?select=appid&downloaded_at=gte." + Uri.EscapeDataString(todayUtc);
+			string url = "https://auth.netrungames.workers.dev/rest/v1/user_downloads?select=appid&downloaded_at=gte." + Uri.EscapeDataString(todayUtc);
 			HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Head, url);
 			if (!string.IsNullOrEmpty(""))
 			{
@@ -1374,8 +1374,8 @@ public class DataJackUIApiClient
 		}
 		string[] endpoints = new string[2]
 		{
-			"https://auth.netrunnergames.workers.dev/api/depotbox/api/v1/builds/" + Uri.EscapeDataString(buildId.Trim()),
-			"https://auth.netrunnergames.workers.dev/api/depotbox/api/depotboxtool/v1/build-details?build_id=" + Uri.EscapeDataString(buildId.Trim())
+			"https://auth.netrungames.workers.dev/api/depotbox/api/v1/builds/" + Uri.EscapeDataString(buildId.Trim()),
+			"https://auth.netrungames.workers.dev/api/depotbox/api/depotboxtool/v1/build-details?build_id=" + Uri.EscapeDataString(buildId.Trim())
 		};
 		string[] array = endpoints;
 		foreach (string url in array)
@@ -1589,7 +1589,7 @@ public class DataJackUIApiClient
 
 	public Task<DownloadedFile> DownloadPublicSushiManifestAsync(string appid, IProgress<DownloadProgress>? progress, CancellationToken ct = default(CancellationToken))
 	{
-		string url = "https://proxy.netrunnergames.workers.dev/gh/https://raw.githubusercontent.com/sushi-dev55-alt/sushitools-games-repo-alt/refs/heads/main/" + appid + ".zip";
+		string url = "https://proxy.netrungames.workers.dev/gh/https://raw.githubusercontent.com/sushi-dev55-alt/sushitools-games-repo-alt/refs/heads/main/" + appid + ".zip";
 		return DownloadFromUrlAsync(url, appid + ".zip", progress, ct);
 	}
 
@@ -1640,7 +1640,7 @@ public class DataJackUIApiClient
 		{
 			using CancellationTokenSource timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
 			timeoutCts.CancelAfter(TimeSpan.FromSeconds(8.0));
-			HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, "https://auth.netrunnergames.workers.dev/api/online-fix/list");
+			HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, "https://auth.netrungames.workers.dev/api/online-fix/list");
 			using HttpResponseMessage res = await _http.SendAsync(req, timeoutCts.Token);
 			if (res.IsSuccessStatusCode)
 			{
@@ -1694,8 +1694,8 @@ public class DataJackUIApiClient
 		string query = ((!string.IsNullOrEmpty(tag)) ? ("?tag=" + Uri.EscapeDataString(tag)) : "");
 		string[] endpoints = new string[2]
 		{
-			"https://auth.netrunnergames.workers.dev/api/fixes/list" + query,
-			"https://auth.netrunnergames.workers.dev/api/game-fixes" + query
+			"https://auth.netrungames.workers.dev/api/fixes/list" + query,
+			"https://auth.netrungames.workers.dev/api/game-fixes" + query
 		};
 		CancellationTokenSource timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
 		try
@@ -2065,8 +2065,8 @@ public class DataJackUIApiClient
 			timeoutCts.CancelAfter(TimeSpan.FromSeconds(6.0));
 			DenuvoFixesResponse?[] array = await Task.WhenAll(new string[2]
 			{
-				"https://auth.netrunnergames.workers.dev/api/game-fixes?q=" + Uri.EscapeDataString(appid),
-				"https://auth.netrunnergames.workers.dev/api/depotbox/api/game-fixes?q=" + Uri.EscapeDataString(appid)
+				"https://auth.netrungames.workers.dev/api/game-fixes?q=" + Uri.EscapeDataString(appid),
+				"https://auth.netrungames.workers.dev/api/depotbox/api/game-fixes?q=" + Uri.EscapeDataString(appid)
 			}.Select(async delegate(string endpoint)
 			{
 				_ = 1;
@@ -2301,8 +2301,8 @@ public class DataJackUIApiClient
 		}
 		string[] endpoints = new string[2]
 		{
-			"https://auth.netrunnergames.workers.dev/api/game-fixes?tag=bypass&q=" + Uri.EscapeDataString(appid),
-			"https://auth.netrunnergames.workers.dev/api/depotbox/api/game-fixes?tag=bypass&q=" + Uri.EscapeDataString(appid)
+			"https://auth.netrungames.workers.dev/api/game-fixes?tag=bypass&q=" + Uri.EscapeDataString(appid),
+			"https://auth.netrungames.workers.dev/api/depotbox/api/game-fixes?tag=bypass&q=" + Uri.EscapeDataString(appid)
 		};
 		string[] array = endpoints;
 		foreach (string endpoint in array)
@@ -2444,14 +2444,14 @@ public class DataJackUIApiClient
 		string effectiveAppId = ((parsedAppId > 0) ? parsedAppId.ToString() : fixId);
 		if (slot == "manifest")
 		{
-			string manifestUrl = "https://auth.netrunnergames.workers.dev/api/manifest/download?appid=" + Uri.EscapeDataString(effectiveAppId);
+			string manifestUrl = "https://auth.netrungames.workers.dev/api/manifest/download?appid=" + Uri.EscapeDataString(effectiveAppId);
 			return await DownloadFileAsync(manifestUrl, effectiveAppId + ".zip", progress, ct);
 		}
 		if (fixId.Contains("_ofme_", StringComparison.Ordinal) || fixId.StartsWith("of_", StringComparison.OrdinalIgnoreCase))
 		{
 			return await DownloadOnlineFixAsync(fixId, fallbackName, progress, ct);
 		}
-		string proxyUrl = $"{"https://auth.netrunnergames.workers.dev"}/api/depotbox/api/game-fixes/download?id={Uri.EscapeDataString(fixId)}&file={Uri.EscapeDataString(fallbackName)}&appid={parsedAppId}";
+		string proxyUrl = $"{"https://auth.netrungames.workers.dev"}/api/depotbox/api/game-fixes/download?id={Uri.EscapeDataString(fixId)}&file={Uri.EscapeDataString(fallbackName)}&appid={parsedAppId}";
 		try
 		{
 			HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, proxyUrl);
@@ -2842,7 +2842,7 @@ public class DataJackUIApiClient
 			{
 				return null;
 			}
-			string endpoint = "https://bots.netrunnergames.workers.dev/api/onlinefix/resolve?" + string.Join("&", query);
+			string endpoint = "https://bots.netrungames.workers.dev/api/onlinefix/resolve?" + string.Join("&", query);
 			using CancellationTokenSource timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
 			timeoutCts.CancelAfter(TimeSpan.FromSeconds(12.0));
 			using HttpResponseMessage res = await _http.GetAsync(endpoint, timeoutCts.Token);

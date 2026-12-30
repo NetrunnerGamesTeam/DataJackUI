@@ -25,7 +25,7 @@ When DataJackUI starts up, [`AnalyticsService.cs`](src/DataJackUIGui/Services/An
   ```
 
 ### How It Is Processed
-The Cloudflare Worker proxy (`https://analytics.netrunnergames.workers.dev/api/launch`) receives the payload and relays it to an analytics collector:
+The Cloudflare Worker proxy (`https://analytics.netrungames.workers.dev/api/launch`) receives the payload and relays it to an analytics collector:
 
 * **Static Identifier**: The client transmits no user identifier; any downstream aggregation uses a generic static identifier identical across all installations worldwide.
 * **IP Address Protection**: The Cloudflare Worker functions as a privacy shield between your desktop client and analytics ingestion. Client IP addresses are not logged, retained, or forwarded.

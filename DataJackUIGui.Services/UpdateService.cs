@@ -190,7 +190,7 @@ public class UpdateService : IDisposable
 		}
 		try
 		{
-			string staticUrl = "https://proxy.netrunnergames.workers.dev/DataJackUI/releases.win.json";
+			string staticUrl = "https://proxy.netrungames.workers.dev/DataJackUI/releases.win.json";
 			using HttpClient http = new HttpClient
 			{
 				Timeout = TimeSpan.FromSeconds(10.0)

@@ -76,7 +76,7 @@ if ([string]::IsNullOrWhiteSpace($HighlightsText) -and (Test-Path $HighlightsFil
 }
 
 # 5. Post Announcement via Worker
-$workerUrl = "https://bots.netrunnergames.workers.dev/api/announce"
+$workerUrl = "https://bots.netrungames.workers.dev/api/announce"
 Write-Host "Dispatching release payload to $workerUrl..." -ForegroundColor Yellow
 
 function Add-FormField ($multiContent, $name, $value) {

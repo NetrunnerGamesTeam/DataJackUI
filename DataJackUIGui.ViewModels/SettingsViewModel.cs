@@ -1481,7 +1481,7 @@ public class SettingsViewModel : ObservableObject
 	[RelayCommand]
 	private void OpenWebsite()
 	{
-		Process.Start(new ProcessStartInfo("https://auth.netrunnergames.workers.dev")
+		Process.Start(new ProcessStartInfo("https://auth.netrungames.workers.dev")
 		{
 			UseShellExecute = true
 		});

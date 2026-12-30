@@ -57,7 +57,7 @@
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Orientation="Horizontal">
-                  <Image Width="16" Height="16" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/icon.ico" />
+                  <Image Width="16" Height="16" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" Source="pack://application:,,,/app.ico" />
                   <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" FontSize="11.5" FontWeight="Normal" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="DataJackUI" />
                 </StackPanel>
                 <Button Grid.Column="2" Width="24" Height="24" Margin="0,-3,-3,0" HorizontalAlignment="Right" VerticalAlignment="Center" Background="#00FFFFFF" BorderThickness="0" Cursor="Hand" ToolTip="Close" Command="{Binding DismissCommand}">

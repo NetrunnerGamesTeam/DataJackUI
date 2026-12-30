@@ -14,7 +14,7 @@ namespace DataJackUIGui.Services;
 
 public class DonateKeysService(SettingsService settings, SteamService steam, CacheService cache)
 {
-	private const string DonationUrl = "https://bots.netrunnergames.workers.dev/api/keys/donate";
+	private const string DonationUrl = "https://bots.netrungames.workers.dev/api/keys/donate";
 
 	private readonly HttpClient _http = new HttpClient
 	{
@@ -61,7 +61,7 @@ public class DonateKeysService(SettingsService settings, SteamService steam, Cac
 				return;
 			}
 			string payload = string.Join(",", fresh.Select(((string appid, string key) p) => p.appid + ":" + p.key));
-			using HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://bots.netrunnergames.workers.dev/api/keys/donate")
+			using HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://bots.netrungames.workers.dev/api/keys/donate")
 			{
 				Content = new StringContent(payload, Encoding.UTF8, "text/plain")
 			};

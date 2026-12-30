@@ -1,6 +1,4 @@
-[+] Added standalone DRM classification service backed by D1 with 19 DRM categories (Denuvo, Ubisoft Connect, EA App, Rockstar Games Launcher, VMProtect, Arxan, SecuROM, and more)
-[+] Expanded DenuvoService with granular DrmType flags and per-game DRM label helpers
-[+] Restored DepotBox private API build lookup routing and game-fixes proxy integration
-[+] Restored community key donation endpoint and online-fix metadata resolver (with local on-demand translation)
-[+] Updated payment and reseller endpoints for improved reliability
-[-] Fixed SteamAppListCache array initialization error
+[+] Migrated all service endpoints to *.netrungames.workers.dev
+[-] Fixed MainWindow.xaml and ToastPresenter.xaml startup icon resource URI (app.ico)
+[-] Fixed Discord desktop sign-in silently falling back to browser OAuth after desktop authorization
+[-] Added inner exception details to startup error dialog for easier diagnostics

@@ -98,7 +98,7 @@ public class AuthService
 		{
 			if (IsSignedIn)
 			{
-				return Email?.EndsWith("@auth.netrunnergames.workers.dev", StringComparison.OrdinalIgnoreCase) ?? false;
+				return Email?.EndsWith("@auth.netrungames.workers.dev", StringComparison.OrdinalIgnoreCase) ?? false;
 			}
 			return false;
 		}
@@ -230,7 +230,7 @@ public class AuthService
 		}
 		try
 		{
-			HttpResponseMessage res = await _http.GetAsync("https://auth.netrunnergames.workers.dev/api/login".Replace("/api/login", "") + "/api/config", ct);
+			HttpResponseMessage res = await _http.GetAsync("https://auth.netrungames.workers.dev/api/login".Replace("/api/login", "") + "/api/config", ct);
 			if (res.IsSuccessStatusCode)
 			{
 				using JsonDocument doc = JsonDocument.Parse(await res.Content.ReadAsStringAsync(ct));
@@ -275,7 +275,7 @@ public class AuthService
 				discord_id = DiscordId,
 				provider = "discord"
 			}));
-			HttpRequestMessage verifyReq = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrunnergames.workers.dev/api/login".Replace("/api/login", "") + "/api/verify")
+			HttpRequestMessage verifyReq = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrungames.workers.dev/api/login".Replace("/api/login", "") + "/api/verify")
 			{
 				Content = new StringContent(verifyPayload, Encoding.UTF8, "application/json")
 			};
@@ -389,7 +389,7 @@ public class AuthService
 		}
 		try
 		{
-			HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, "https://auth.netrunnergames.workers.dev/api/entitlements");
+			HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, "https://auth.netrungames.workers.dev/api/entitlements");
 			req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _accessToken);
 			HttpResponseMessage res = await _http.SendAsync(req, ct);
 			if (res.IsSuccessStatusCode)
@@ -415,7 +415,7 @@ public class AuthService
 			throw new AuthException("Please enter all 6 digits of the OTP code.");
 		}
 		string machineId = GetMachineId();
-		HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrunnergames.workers.dev/api/auth/otp/verify")
+		HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrungames.workers.dev/api/auth/otp/verify")
 		{
 			Content = new StringContent(JsonSerializer.Serialize(new
 			{
@@ -509,9 +509,10 @@ public class AuthService
 
 	public async Task SignInAsync(CancellationToken ct = default(CancellationToken))
 	{
+		string code;
 		try
 		{
-			await ExchangeCodeForSessionAsync(await GetDiscordIpcCodeAsync(ct), null, ct);
+			code = await GetDiscordIpcCodeAsync(ct);
 		}
 		catch (OperationCanceledException) when (ct.IsCancellationRequested)
 		{
@@ -520,7 +521,9 @@ public class AuthService
 		catch (AuthException)
 		{
 			await SignInWithDiscordBrowserAsync(ct);
+			return;
 		}
+		await ExchangeCodeForSessionAsync(code, null, ct);
 	}
 
 	public async Task SignInWithDiscordBrowserAsync(CancellationToken ct = default(CancellationToken))
@@ -617,7 +620,7 @@ public class AuthService
 			code_verifier = verifier,
 			redirect_uri = redirectUri
 		};
-		HttpRequestMessage tokenReq = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrunnergames.workers.dev/api/auth/google/exchange")
+		HttpRequestMessage tokenReq = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrungames.workers.dev/api/auth/google/exchange")
 		{
 			Content = new StringContent(JsonSerializer.Serialize(exchangePayload), Encoding.UTF8, "application/json")
 		};
@@ -734,7 +737,7 @@ public class AuthService
 			code = code,
 			redirect_uri = redirectUri
 		}));
-		HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrunnergames.workers.dev/api/login")
+		HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrungames.workers.dev/api/login")
 		{
 			Content = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json")
 		};
@@ -926,7 +929,7 @@ public class AuthService
 
 	private async Task<AuthSession> ExchangeCodeAsync(string code, string verifier, CancellationToken ct)
 	{
-		HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrunnergames.workers.dev/auth/v1/token?grant_type=pkce")
+		HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrungames.workers.dev/auth/v1/token?grant_type=pkce")
 		{
 			Content = new StringContent(JsonSerializer.Serialize(new
 			{
@@ -976,7 +979,7 @@ public class AuthService
 		}
 		if (IsGoogleSession() && !string.IsNullOrEmpty(_refreshToken))
 		{
-			HttpRequestMessage googleRefreshReq = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrunnergames.workers.dev/api/auth/google/refresh")
+			HttpRequestMessage googleRefreshReq = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrungames.workers.dev/api/auth/google/refresh")
 			{
 				Content = new StringContent(JsonSerializer.Serialize(new
 				{
@@ -1023,7 +1026,7 @@ public class AuthService
 			});
 			return;
 		}
-		HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrunnergames.workers.dev/auth/v1/token?grant_type=refresh_token")
+		HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrungames.workers.dev/auth/v1/token?grant_type=refresh_token")
 		{
 			Content = new StringContent(JsonSerializer.Serialize(new
 			{

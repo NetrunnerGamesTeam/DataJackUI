@@ -232,7 +232,8 @@ public partial class App : Application, IComponentConnector
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show("DataJackUI could not start.\n\n" + ex.Message, "DataJackUI", MessageBoxButton.OK, MessageBoxImage.Hand);
+			string detail = ex.InnerException != null ? $"{ex.Message}\n\nInner: {ex.InnerException.Message}" : ex.Message;
+			MessageBox.Show("DataJackUI could not start.\n\n" + detail, "DataJackUI", MessageBoxButton.OK, MessageBoxImage.Hand);
 			Shutdown(1);
 		}
 	}

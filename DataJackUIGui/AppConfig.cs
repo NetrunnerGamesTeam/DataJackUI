@@ -4,13 +4,13 @@ namespace DataJackUIGui;
 
 public static class AppConfig
 {
-	public const string AuthWorkerUrl = "https://auth.netrunnergames.workers.dev";
+	public const string AuthWorkerUrl = "https://auth.netrungames.workers.dev";
 
 	public const string AuthAnonKey = "";
 
-	public const string ApiBaseUrl = "https://auth.netrunnergames.workers.dev";
+	public const string ApiBaseUrl = "https://auth.netrungames.workers.dev";
 
-	public const string BotAccountEmailDomain = "@auth.netrunnergames.workers.dev";
+	public const string BotAccountEmailDomain = "@auth.netrungames.workers.dev";
 
 	public const string HubcapBaseUrl = "https://hubcapmanifest.com";
 
@@ -20,7 +20,7 @@ public static class AppConfig
 
 	public const string DiscordClientId = "1553794813411721216";
 
-	public const string DiscordAuthWorkerUrl = "https://auth.netrunnergames.workers.dev/api/login";
+	public const string DiscordAuthWorkerUrl = "https://auth.netrungames.workers.dev/api/login";
 
 	public const string DiscordOAuthScopes = "identify guilds";
 
@@ -50,13 +50,13 @@ public static class AppConfig
 
 	public const string DefaultUserAgent = "DataJackUI/2.0";
 
-	public const string DonateKeysEndpoint = "https://bots.netrunnergames.workers.dev/api/keys/donate";
+	public const string DonateKeysEndpoint = "https://bots.netrungames.workers.dev/api/keys/donate";
 
-	public const string DonateKeysLookupEndpoint = "https://bots.netrunnergames.workers.dev/api/keys";
+	public const string DonateKeysLookupEndpoint = "https://bots.netrungames.workers.dev/api/keys";
 
 	public const string DonateKeysUserAgent = "DataJackUI/2.0";
 
-	public const string AnalyticsEndpoint = "https://analytics.netrunnergames.workers.dev/api/launch";
+	public const string AnalyticsEndpoint = "https://analytics.netrungames.workers.dev/api/launch";
 
 	public static readonly string[] GithubReleasesRepos = new string[1] { "https://github.com/NetrunnerGamesTeam/DataJackUI" };
 
@@ -64,9 +64,9 @@ public static class AppConfig
 
 	public const string PluginReleasesRepo = "Jack-in";
 
-	public static readonly string[] GithubApiMirrors = new string[1] { "https://proxy.netrunnergames.workers.dev/gh/" };
+	public static readonly string[] GithubApiMirrors = new string[1] { "https://proxy.netrungames.workers.dev/gh/" };
 
-	public static readonly string[] GithubDownloadMirrors = new string[4] { "https://proxy.netrunnergames.workers.dev/gh/", "https://ghproxy.net/", "https://ghfast.top/", "https://gh.ddlc.top/" };
+	public static readonly string[] GithubDownloadMirrors = new string[4] { "https://proxy.netrungames.workers.dev/gh/", "https://ghproxy.net/", "https://ghfast.top/", "https://gh.ddlc.top/" };
 
 	public static string GithubReleasesRepo => GithubReleasesRepos[0];
 

@@ -193,7 +193,7 @@ public class DenuvoService
 			}
 			try
 			{
-				string edgeUrl = "https://drm.netrunnergames.workers.dev/api/denuvo/list";
+				string edgeUrl = "https://drm.netrungames.workers.dev/api/denuvo/list";
 				using HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, edgeUrl);
 				using HttpResponseMessage res = await Http.SendAsync(req);
 				if (res.IsSuccessStatusCode)

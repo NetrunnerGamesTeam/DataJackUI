@@ -81,7 +81,7 @@ public class PaymentService
 		{
 			try
 			{
-				string url = $"{"https://auth.netrunnergames.workers.dev"}/api/payment/check?discord_id={Uri.EscapeDataString(discordId)}&appid={appId}";
+				string url = $"{"https://auth.netrungames.workers.dev"}/api/payment/check?discord_id={Uri.EscapeDataString(discordId)}&appid={appId}";
 				HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Get, url);
 				if (_auth.IsSignedIn)
 				{
@@ -154,7 +154,7 @@ public class PaymentService
 				token = token,
 				access_token = token
 			};
-			HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrunnergames.workers.dev/api/payment/verify")
+			HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://auth.netrungames.workers.dev/api/payment/verify")
 			{
 				Content = JsonContent.Create(payload)
 			};
@@ -197,7 +197,7 @@ public class PaymentService
 		_ = 2;
 		try
 		{
-			HttpResponseMessage res = await _http.GetAsync("https://resellers.netrunnergames.workers.dev/api/resellers");
+			HttpResponseMessage res = await _http.GetAsync("https://resellers.netrungames.workers.dev/api/resellers");
 			if (res.IsSuccessStatusCode)
 			{
 				using JsonDocument doc = await JsonDocument.ParseAsync(await res.Content.ReadAsStreamAsync());

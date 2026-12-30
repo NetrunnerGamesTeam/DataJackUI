@@ -2,7 +2,7 @@
 ; Run .\publish.ps1 first to populate ..\DotnetPublishFrameworkDependent\
 
 #define MyAppName "DataJackUI"
-#define MyAppVersion "2.25.0"
+#define MyAppVersion "2.25.1"
 #define MyAppPublisher "NetrunnerGames"
 #define MyAppURL "https://github.com/NetrunnerGamesTeam/DataJackUI"
 #define MyAppExeName "DataJackUI.exe"

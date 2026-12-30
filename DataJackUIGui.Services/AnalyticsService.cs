@@ -26,7 +26,7 @@ public class AnalyticsService
 				event_name = "App Launch",
 				version = Version
 			};
-			using HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://analytics.netrunnergames.workers.dev/api/launch")
+			using HttpRequestMessage req = new HttpRequestMessage(HttpMethod.Post, "https://analytics.netrungames.workers.dev/api/launch")
 			{
 				Content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json")
 			};
